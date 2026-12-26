@@ -34,6 +34,13 @@ systemctl restart ssh.service
   * Create dedicated user for agent and admin
 ```bash
 adduser --disabled-password lss-agent       # Only login with private key
+
+chown root:lss-agent /home/lss-agent
+chmod 750 /home/lss-agent
+chown root:lss-agent /home/lss-agent/.ssh
+chmod 750 /home/lss-agent/.ssh
+chown root:lss-agent /home/lss-agent/.ssh/authorized_keys
+chmod 640 /home/lss-agent/.ssh/authorized_keys
 ```
   * Create repository log files
 ```
