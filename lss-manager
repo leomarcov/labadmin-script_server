@@ -447,7 +447,7 @@ function action_create() {
 	echo "${c}" > "${sp}/category"
 	mkdir "${sp}/logs"
 
-	chown -R lss-admin:lss-agent "${sp}"
+	chown -R root:lss-agent "${sp}"
 	find "${sp}" -type d -exec chmod 750 {} +
 	find "${sp}" -type f -exec chmod u=rwX,g=rX,o= {} +
 	find "${sp}" -type d -name logs -exec chmod 730 {} +
@@ -982,9 +982,9 @@ function help() {
 # DESCRIPTION: main
 #===============================================================================
 function main()  {
-    # FORCE lss-admin USER
-    if [ ! $(id -un) = "lss-admin" ]; then
-		exec sudo -u lss-admin -- "$0" "$@"
+    # FORCE root USER
+    if [ ! $(id -un) = "root" ]; then
+		exec sudo -u root -- "$0" "$@"
     fi
 
 	local r="linux"	# Default repository linux
