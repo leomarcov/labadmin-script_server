@@ -380,8 +380,9 @@ function action_h() {
     ${S_B}status${S_R} [RE]\tShow exec stats of selected script. Optionaly filter hosts by RE
     ${S_B}map${S_R} [LAB...]\tShow exec stats in a map. Optionaly show only a list of LABS
     ${S_B}log${S_R} [RE]\tShow log file of selected script. Optionaly filter lines by RE
-    ${S_B}log-wipe${S_R}\tWipe log file of selected script
-    ${S_B}log-clean${S_R}\tClean all log error entries in log file of selected script
+    ${S_B}log-wipe${S_R}\tDelete all log entries of selected script
+    ${S_B}log-clean${S_R}\tClean log error entries in log file of selected script
+	${S_B}log-clean [RE] ${S_R}\tClean log entries match RE in log file of selected script
 
    Script manage actions:
     ${S_B}bash${S_R}\tOpen Bash in selected script directory
@@ -787,7 +788,9 @@ function action_log-wipe() {
 	if [ "${r,,}" = "y" ]; then
 		local f="${script_path}/log"
 		echo -e "  Wiping file ${S_B}${f}${S_R}"
-		echo -n "" > "$f"
+		chatrr +a "$f"
+		> "$f"
+		chattr -a "$f"
 	fi
 	echo
 }
@@ -799,11 +802,16 @@ function action_log-wipe() {
 #===============================================================================
 function action_log-clean() {
 	[ ! "$script_name" ] && { echo -e "  ERROR: no script selected\n"; return 1; }
-    read -r -p "  Sure? All errors log data will be removed (N/y) " r
+	[ "$action_params" ] && local re="$action_params"
+	
+    read -r -p "  Sure? "All $([ ! "$re" ] && echo "errors" || echo "RE: $re") log data will be removed (N/y) " r
     if [ "${r,,}" = "y" ]; then
 		local f="${script_path}/log"
         echo -e "  Cleaning errors in file ${S_B}${f}${S_R}"
-		sed -i "/ERROR\]/d" "$f"
+		chatrr +a "$f"
+		[ ! "$re" ] && re="ERROR\]"
+		sed -i "/${re}/d" "$f"
+		chatrr -a "$f"
 	fi
     echo
 }
