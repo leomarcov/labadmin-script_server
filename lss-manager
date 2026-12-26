@@ -388,9 +388,9 @@ function action_h() {
     ${S_B}bash${S_R}\tOpen Bash in selected script directory
     ${S_B}script${S_R}\tShow script file of selected script
     ${S_B}select${S_R}\tShow select file of selected script
-    ${S_B}set-name${S_R} <name>\tChange name of selected script
-    ${S_B}set-RE${S_R} <re>\tChange RE of selected script
-    ${S_B}set-category${S_R} <cat>\tChange caregory of selected script
+    ${S_B}set-name${S_R} <NAME>\tChange name of selected script
+    ${S_B}set-RE${S_R} <RE>\tChange RE of selected script
+    ${S_B}set-category${S_R} <CAT>\tChange caregory of selected script
 
    Script remove actions:
     ${S_B}delete${S_R}\tDelete selected script permanently
@@ -453,7 +453,7 @@ function action_create() {
 	find "${sp}" -type f -exec chmod u=rwX,g=rX,o= {} +
 	find "${sp}" -type d -name logs -exec chmod 730 {} +
 	find "${sp}" -type d -name logs -exec chattr +a {} +
-	find "${sp}" -type f -name log -exec chmod 620 {} +
+	find "${sp}" -type f -name log -exec chmod 660 {} +
 	find "${sp}" -type f -name log -exec chattr +a {} +
 	
 echo '#!/usr/bin/env bash
