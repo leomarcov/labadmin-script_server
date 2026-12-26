@@ -543,6 +543,7 @@ function action_delete() {
     if [ "${r,,}" = "y" ]; then
 		[ ! -d "${script_path}" ] && { echo -e "ERROR: directory ${S_B}${script_path}${S_R} not exists! (bug error?)\n"; return 1; }
 		echo -e "  Removing script ${S_B}${script_path}${S_R}"
+		chattr -R -a "${script_path}"
         rm -rf "${script_path}" || return 1
 		action_..
     fi
