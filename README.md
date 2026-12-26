@@ -76,11 +76,16 @@ vi /etc/ssh/sshd_config
 AllowUsers root lss-agent
 Match User lss-agent
     ForceCommand /opt/labadmin-script_server/lss-srv
-    PermitTTY no
+    AuthenticationMethods publickey
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no	
+	PermitTTY no
     DisableForwarding yes
     PermitTunnel no
     PermitUserRC no
-    AuthenticationMethods publickey
+	MaxSessions 1
+
+sshd -t && systemctl reload ssh
 ```
 
 
