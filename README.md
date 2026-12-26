@@ -48,7 +48,7 @@ find /opt/labadmin-script_server -type d -exec chmod 750 {} +
 find /opt/labadmin-script_server -type f -exec chmod u=rwX,g=rX,o= {} +
 find /opt/labadmin-script_server/repositories/ -type d -name logs -exec chmod 730 {} +
 find /opt/labadmin-script_server/repositories/ -type d -name logs -exec chattr +a {} +
-find /opt/labadmin-script_server/repositories/ -type f -name log -exec chmod 620 {} +
+find /opt/labadmin-script_server/repositories/ -type f -name log -exec chmod 660 {} +
 find /opt/labadmin-script_server/repositories/ -type f -name log -exec chattr +a {} +
 chown -R root:root /opt/labadmin-script_server/.git
 
