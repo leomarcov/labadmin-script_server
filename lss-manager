@@ -788,7 +788,7 @@ function action_log-wipe() {
 	if [ "${r,,}" = "y" ]; then
 		local f="${script_path}/log"
 		echo -e "  Wiping file ${S_B}${f}${S_R}"
-		chatrr +a "$f"
+		chatr +a "$f"
 		> "$f"
 		chattr -a "$f"
 	fi
@@ -808,10 +808,10 @@ function action_log-clean() {
     if [ "${r,,}" = "y" ]; then
 		local f="${script_path}/log"
         echo -e "  Cleaning errors in file ${S_B}${f}${S_R}"
-		chatrr +a "$f"
+		chatr +a "$f"
 		[ ! "$re" ] && re="ERROR\]"
 		sed -i "/${re}/d" "$f"
-		chatrr -a "$f"
+		chatr -a "$f"
 	fi
     echo
 }
