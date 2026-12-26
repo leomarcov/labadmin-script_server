@@ -69,7 +69,19 @@ chown -R lss-agent:lss-agent /home/lss-agent/.ssh
 
 # Private key is used for each agent client. Copy and config this key in hosts
 ```
-
+  * Configure SSH server
+```
+vi /etc/ssh/sshd_config
+...
+AllowUsers root lss-agent
+Match User lss-agent
+    ForceCommand /opt/labadmin-script_server/lss-srv
+    PermitTTY no
+    DisableForwarding yes
+    PermitTunnel no
+    PermitUserRC no
+    AuthenticationMethods publickey
+```
 
 
 &nbsp;  
