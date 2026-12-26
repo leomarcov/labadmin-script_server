@@ -64,6 +64,13 @@ function help() {
 #	$@	All parameter from command line
 #===============================================================================
 function check_params() {
+    # Remote exec: get params from SSH_ORIGINAL_COMMAND                                                                                      
+    if [[ -n ${SSH_CONNECTION:-} ]]; then
+        read -r -a args <<< "${SSH_ORIGINAL_COMMAND:-}"
+        [[ ${args[0]:-} == "/opt/labadmin-script_server/lss-srv" ]] || exit 1
+        set -- "${args[@]:1}"
+    fi
+
 	while getopts ":h:M:r:a:s:m:v:c:" option
 	do
 		case $option in
