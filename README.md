@@ -79,11 +79,11 @@ Match User lss-agent
     AuthenticationMethods publickey
     PasswordAuthentication no
     KbdInteractiveAuthentication no	
-	PermitTTY no
+    PermitTTY no
     DisableForwarding yes
     PermitTunnel no
     PermitUserRC no
-	MaxSessions 1
+    MaxSessions 1
 
 sshd -t && systemctl reload ssh
 ```
