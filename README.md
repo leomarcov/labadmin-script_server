@@ -34,8 +34,6 @@ systemctl restart ssh.service
   * Create dedicated user for agent and admin
 ```bash
 adduser --disabled-password lss-agent       # Only login with private key
-adduser --disabled-password lss-admin       # Only login with private key
-adduser lss-admin lss-agent	                # Add lss-admin to lss-agent group
 ```
   * Create repository log files
 ```
@@ -45,14 +43,14 @@ touch /opt/labadmin-script_server/repositories/{linux,windows}/\*\ LSS\ SET\ HOS
 
   * Set permissions for agent and admin user
 ```bash
-chown -R lss-admin:lss-agent /opt/labadmin-script_server
+chown -R root:lss-agent /opt/labadmin-script_server
 find /opt/labadmin-script_server -type d -exec chmod 750 {} +
 find /opt/labadmin-script_server -type f -exec chmod u=rwX,g=rX,o= {} +
 find /opt/labadmin-script_server/repositories/ -type d -name logs -exec chmod 730 {} +
 find /opt/labadmin-script_server/repositories/ -type d -name logs -exec chattr +a {} +
 find /opt/labadmin-script_server/repositories/ -type f -name log -exec chmod 620 {} +
 find /opt/labadmin-script_server/repositories/ -type f -name log -exec chattr +a {} +
-chown -R lss-admin:lss-admin /opt/labadmin-script_server/.git
+chown -R root:root /opt/labadmin-script_server/.git
 
 # Make sure ssh user has write permission to log files!:
 find /opt/labadmin-script_server/repositories/ -type f -name log -exec chmod a+w {} \;
