@@ -784,8 +784,8 @@ function action_bash() {
 #===============================================================================
 function action_log-wipe() {
 	[ ! "$script_name" ] && { echo -e "  ERROR: no script selected\n"; return 1; }
-	read -r -p "  Sure? All log data will be removed (N/y) " r
-	if [ "${r,,}" = "y" ]; then
+	read -r -p "  Sure? All log data will be removed (Y/n) " r
+	if [[ "${r,,}" = @("y"|"") ]]; then
 		local f="${script_path}/log"
 		echo -e "  Wiping file ${S_B}${f}${S_R}"
 		chatr +a "$f"
@@ -804,8 +804,8 @@ function action_log-clean() {
 	[ ! "$script_name" ] && { echo -e "  ERROR: no script selected\n"; return 1; }
 	[ "$action_params" ] && local re="$action_params"
 	
-    read -r -p "  Sure? All $([ ! "$re" ] && echo "errors" || echo "RE: $re") log data will be removed (N/y) " r
-    if [ "${r,,}" = "y" ]; then
+    read -r -p "  Sure? All $([ ! "$re" ] && echo "errors" || echo "RE: $re") log data will be removed (Y/n) " r
+    if [[ "${r,,}" = @("y"|"") ]]; then
 		local f="${script_path}/log"
         echo -e "  Cleaning errors in file ${S_B}${f}${S_R}"
 		chatr +a "$f"
