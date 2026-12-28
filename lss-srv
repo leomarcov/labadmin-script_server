@@ -68,7 +68,7 @@ function check_params() {
     if [[ -n ${SSH_CONNECTION:-} ]]; then
         read -r -a args <<< "${SSH_ORIGINAL_COMMAND:-}"
 		if  [[ ${args[0]:-} != @("bash"|"/bin/bash") ]] || [[ ${args[1]:-} != "/opt/labadmin-script_server/lss-srv" ]]; then
-			echo -e "Date: $(date "+%Y-%m-%d %H:%M:%S")\nSSH_CONNECTION: ${SSH_CONNECTION}\nSSH_ORIGINAL_COMMAND: ${SSH_ORIGINAL_COMMAND}" | mail -s "【LSS】【SECURITY-INCIDENT】" -a "From: LSS-SRV<lss-srv@carlos3.com>" "$log_mail"
+			echo -e "MALFORMED REMOTE COMMAND FROM lss-agent USER\nDate: $(date "+%Y-%m-%d %H:%M:%S")\nSSH_CONNECTION: ${SSH_CONNECTION}\nSSH_ORIGINAL_COMMAND: ${SSH_ORIGINAL_COMMAND}" | mail -s "【LSS】【SECURITY-INCIDENT】" -a "From: LSS-SRV<lss-srv@carlos3.com>" "$log_mail"
 			help 1
 		fi
         set -- "${args[@]:2}"
